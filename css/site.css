@@ -441,7 +441,10 @@ button, input, select { font: inherit; color: inherit; }
   padding-right: max(var(--spacing-200), env(safe-area-inset-right, 0px));
 }
 @media (min-width: 768px) {
-  .container { padding-left: var(--spacing-400); padding-right: var(--spacing-400); }
+  .container {
+    padding-left: max(var(--spacing-400), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--spacing-400), env(safe-area-inset-right, 0px));
+  }
 }
 
 .secao { padding-block: var(--spacing-700); }
@@ -779,6 +782,7 @@ button, input, select { font: inherit; color: inherit; }
     row-gap: var(--spacing-800);
     padding-bottom: var(--spacing-900);
   }
+  .hero-titulo { font: var(--heading-2); }
   .vitrine {
     position: sticky;
     top: var(--spacing-900);
@@ -786,6 +790,12 @@ button, input, select { font: inherit; color: inherit; }
     margin-top: var(--spacing-400);
   }
   .atalhos { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .vitrine-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 1360px) {
+  .hero-titulo { font: var(--heading-1); }
 }
 
 /* Cardápio */
@@ -923,11 +933,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 .regua-marcas i.forte { background: var(--surface-bar-strong); }
 .js .bloco.revelar .regua-marcas i {
-  transform: scaleY(.25);
   transition: transform 700ms var(--curva);
   transition-delay: calc(var(--i) * 18ms + 200ms);
 }
-.js .bloco.revelar.visivel .regua-marcas i { transform: none; }
+.js .bloco.revelar.aguarda:not(.visivel) .regua-marcas i { transform: scaleY(.25); }
 .regua-legenda { display: flex; justify-content: space-between; gap: var(--spacing-200); font: var(--caption-4); color: var(--text-tertiary); }
 
 @media (min-width: 768px) {
@@ -1280,18 +1289,16 @@ button, input, select { font: inherit; color: inherit; }
 /* =========================================================================
    Revelação ao rolar
    ========================================================================= */
-.js .revelar {
-  opacity: 0;
-  transform: translateY(var(--spacing-400));
-  transition: opacity 700ms var(--curva), transform 700ms var(--curva);
-}
-.js .revelar.visivel { opacity: 1; transform: none; }
+.js .revelar { transition: opacity 700ms var(--curva), transform 700ms var(--curva); }
+/* Só o que começa abaixo da primeira tela espera para aparecer */
+.js .revelar.aguarda:not(.visivel) { opacity: 0; transform: translateY(var(--spacing-400)); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .revelar { transform: none; transition: opacity var(--dur-cor) var(--curva); }
+  .js .revelar { transition: opacity var(--dur-cor) var(--curva); }
+  .js .revelar.aguarda:not(.visivel) { transform: none; }
   .js .frase .palavra { opacity: 1; transition: none; }
-  .js .bloco.revelar .regua-marcas i { transform: none; transition: none; }
+  .js .bloco.revelar .regua-marcas i, .js .bloco.revelar.aguarda:not(.visivel) .regua-marcas i { transform: none; transition: none; }
   .painel li { transform: none; }
   .botao, .botao .icone, .sabor, .atalho, .contador button, .nav-alternar span { transition-property: background-color, color, border-color, opacity; }
   .botao:active, .sabor:active, .atalho:active { transform: none; }

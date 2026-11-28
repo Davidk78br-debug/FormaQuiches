@@ -69,7 +69,11 @@
         if (en.isIntersecting) { en.target.classList.add('visivel'); obsRevelar.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revelar.forEach(function (el) { obsRevelar.observe(el); });
+    revelar.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('aguarda');
+      obsRevelar.observe(el);
+    });
   } else {
     revelar.forEach(function (el) { el.classList.add('visivel'); });
   }
