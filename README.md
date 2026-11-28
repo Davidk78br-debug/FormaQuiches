@@ -9,9 +9,11 @@ A quiche do topo é renderizada em 3D no navegador (WebGL, `js/quiche.js`), sem 
 - casca de massa com a borda canelada da fôrma de 24 cm, dourada nas pontas e mais clara na base;
 - creme de ovos com manchas de gratinado e brilho úmido;
 - uma fatia já cortada, mostrando o creme por dentro, o fundo de massa e o recheio;
-- sombra suave projetada no fundo, que muda de cor no modo escuro.
+- sombra suave projetada no fundo amarelo.
 
 Ela continua tremendo como na versão anterior: o centro balança e a borda fica firme. Isso acontece ao abrir a página, ao tocar nela e ao trocar de sabor. Cada sabor tem um recheio próprio (alho poró, bacon, cogumelos, abóbora com gorgonzola, espinafre com ricota), e a troca entre eles é animada.
+
+A página tem um único tema, claro, com fundo manteiga `#FFEAB0`.
 
 Em GPUs mais fracas a animação roda numa resolução menor e o quadro parado volta à nitidez total. Sem WebGL, a página mostra uma imagem pronta da quiche (`img/quiche-*.webp`), que também aparece enquanto o shader compila.
 
@@ -29,11 +31,19 @@ Em GPUs mais fracas a animação roda numa resolução menor e o quadro parado v
 
 Páginas extras: `privacidade.html`, `termos.html` e `404.html`.
 
+## WhatsApp
+
+O contato da loja é o WhatsApp (11) 96786-7418, e as chamadas aparecem pela página toda: no topo, no menu, depois do cardápio, depois dos depoimentos, nas dúvidas, na chamada final, no rodapé e num botão flutuante. O botão flutuante aparece depois do topo e some na seção de encomendas, que já tem o próprio botão.
+
+No formulário, "Enviar pelo WhatsApp" abre a conversa com a mensagem do pedido já escrita (sabor, quantidade, dia e total). "Copiar mensagem" continua disponível.
+
+Para trocar o número, mude a constante `WHATSAPP` em `js/site.js` e os links `wa.me` em `index.html`, `privacidade.html` e `termos.html`.
+
 ## Sistema visual
 
 Todo valor visual sai de tokens definidos em `css/site.css`:
 
-- **Cores em duas camadas:** `Core Colors` (paletas brutas) e `Color System` (papéis como `surface`, `text`, `border`, `action`), com modos claro e escuro.
+- **Cores em duas camadas:** `Core Colors` (paletas brutas) e `Color System` (papéis como `surface`, `text`, `border`, `action`), num tema claro com fundo `#FFEAB0`.
 - **Tipografia:** Manrope, hospedada no próprio site, com estilos nomeados (`heading-1`, `body-3`, `button-md`, `caption-2`…) na escala do Tailwind.
 - **Espaçamento e raios:** só os valores da tabela de tokens.
 - **Movimento:** curva `cubic-bezier(0.22, 1, 0.36, 1)`, respeitando a preferência por menos movimento.

@@ -10,6 +10,9 @@
   ];
 
   var raiz = document.documentElement;
+  var WHATSAPP = '5511967867418';
+  var FONE = '(11) 96786-7418';
+  var linkWhats = function (texto) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto); };
   var mqReduz = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduz = mqReduz.matches;
   var reais = function (v) { return 'R$ ' + v.toLocaleString('pt-BR'); };
@@ -173,9 +176,6 @@
     reduz = e.matches;
     if (quiche) quiche.reduzirMovimento(reduz);
   });
-  var redesenhar = function () { if (quiche) quiche.redesenhar(); };
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redesenhar);
-  new MutationObserver(redesenhar).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
 
   palco.addEventListener('click', function (e) {
     if (!quiche) return;
@@ -225,6 +225,7 @@
   var totalEl = document.getElementById('pedido-total');
   var msgEl = document.getElementById('pedido-mensagem');
   var copiar = document.getElementById('copiar');
+  var enviar = document.getElementById('enviar-whatsapp');
   var status = document.getElementById('copiar-status');
   var fmtDia = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' });
   var fmtData = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
@@ -261,13 +262,24 @@
     dataIn.setAttribute('aria-invalid', String(!!erro));
     msgEl.hidden = !!erro;
     copiar.disabled = !!erro;
+    enviar.setAttribute('aria-disabled', String(!!erro));
     if (erro) return;
 
     var prep = (d.getDay() === 0 || d.getDay() === 6) ? 'no' : 'na';
     var unidade = qtd > 1 ? 'quiches inteiras' : 'quiche inteira';
     msgEl.textContent = 'Olá! Quero encomendar ' + qtd + ' ' + unidade + ', sabor ' + s.nome.toLowerCase() +
       ', para retirar ' + prep + ' ' + fmtDia.format(d) + ', ' + fmtData.format(d) + '. Total: ' + reais(total) + '.';
+    enviar.href = linkWhats(msgEl.textContent);
   }
+
+  enviar.addEventListener('click', function (e) {
+    if (enviar.getAttribute('aria-disabled') === 'true') {
+      e.preventDefault();
+      dataIn.focus();
+      return;
+    }
+    mostrarStatus('A conversa com a loja abre em outra aba, com a mensagem pronta. Se nada abrir, copie o texto e envie para ' + FONE + '.', 'chat-circle-text');
+  });
 
   menos.addEventListener('click', function () { if (qtd > 1) { qtd--; atualizarPedido(); } });
   mais.addEventListener('click', function () { if (qtd < 6) { qtd++; atualizarPedido(); } });
@@ -297,5 +309,17 @@
   });
 
   atualizarPedido();
+
+  /* ---------- Botão flutuante do WhatsApp ---------- */
+  // Aparece depois do topo e some na seção de encomendas, que já tem o próprio botão.
+  if ('IntersectionObserver' in window) {
+    var heroVisivel = true, encomendaVisivel = false;
+    var atualizarZap = function () { raiz.classList.toggle('zap-visivel', !heroVisivel && !encomendaVisivel); };
+    new IntersectionObserver(function (en) { heroVisivel = en[0].isIntersecting; atualizarZap(); }).observe(document.querySelector('.hero'));
+    new IntersectionObserver(function (en) { encomendaVisivel = en[0].isIntersecting; atualizarZap(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(document.getElementById('encomendas'));
+  } else {
+    raiz.classList.add('zap-visivel');
+  }
+
   document.getElementById('ano').textContent = String(new Date().getFullYear());
 })();
