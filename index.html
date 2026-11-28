@@ -3,1143 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fôrma Quicharia</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Literata:opsz,wght@7..72,400..600&display=swap">
-<style>
-/* Layout: duas colunas assimétricas. Texto e cardápio à esquerda, a fôrma presa (sticky) à direita; tudo alinhado à esquerda. */
-:root {
-  --fundo: #F7ECC3;        /* amarelo-manteiga claro */
-  --superficie: #FBF4DA;   /* creme de ovos */
-  --realce: #F0DC97;       /* gema clara, seleção */
-  --linha: #D9C385;
-  --texto: #3A2414;        /* casca tostada */
-  --texto-suave: #6B4D31;
-  --crosta: #A2652E;       /* massa dourada */
-  --erro: #8C2F16;
-  --sombra: rgba(92, 56, 20, .30);
-  --fonte-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --fonte-texto: "Literata", Georgia, "Times New Roman", serif;
-  --gutter-x: clamp(16px, 5vw, 64px);
+<title>Fôrma Quicharia · Quiches por fatia e inteiras em Pinheiros</title>
+<meta name="description" content="Quiches de massa amanteigada e creme de ovos, assadas em forno baixo até o centro tremer. Por fatia no balcão ou inteiras por encomenda, na Rua Mourato Coelho, em Pinheiros.">
+<meta name="theme-color" content="#FBF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131209" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fôrma Quicharia">
+<meta property="og:title" content="Fôrma Quicharia · Quiche assada até o centro tremer">
+<meta property="og:description" content="Por fatia no balcão ou inteira por encomenda, na fôrma canelada de 24 cm. Rua Mourato Coelho, 214, Pinheiros.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quiche de alho poró e gruyère com uma fatia cortada, ao lado do nome Fôrma Quicharia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fôrma Quicharia · Quiche assada até o centro tremer">
+<meta name="twitter:description" content="Por fatia no balcão ou inteira por encomenda, na fôrma canelada de 24 cm.">
+<meta name="twitter:image" content="img/og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/quiche-alho-poro-claro.webp" as="image" type="image/webp" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Fôrma Quicharia",
+  "description": "Quiches por fatia e inteiras por encomenda, assadas de terça a domingo.",
+  "servesCuisine": "Quiches",
+  "priceRange": "R$ 22 a R$ 185",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Mourato Coelho, 214",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "17:00" }
+  ]
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fundo: #22170F;
-    --superficie: #2D1F15;
-    --realce: #3B2A1B;
-    --linha: #54402B;
-    --texto: #F3E4B8;
-    --texto-suave: #CDB487;
-    --crosta: #DA9A55;
-    --erro: #F0A47F;
-    --sombra: rgba(0, 0, 0, .55);
-    color-scheme: dark;
-  }
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Com quanto tempo de antecedência preciso encomendar?", "acceptedAnswer": { "@type": "Answer", "text": "Pedimos um dia de antecedência. A retirada é na loja, a partir das 11h." } },
+    { "@type": "Question", "name": "Vocês entregam?", "acceptedAnswer": { "@type": "Answer", "text": "Por enquanto, não. As encomendas são retiradas na loja, na Rua Mourato Coelho, 214, em Pinheiros." } },
+    { "@type": "Question", "name": "Quantas pessoas uma quiche inteira serve?", "acceptedAnswer": { "@type": "Answer", "text": "A fôrma de 24 cm rende oito fatias. Como prato principal, com salada, serve de quatro a seis pessoas. Num lanche ou numa mesa de petiscos, serve até oito." } },
+    { "@type": "Question", "name": "Como esquentar a quiche?", "acceptedAnswer": { "@type": "Answer", "text": "No forno a 160 °C, por 10 a 12 minutos, sem cobrir. Assim o creme esquenta por igual e a massa continua crocante." } },
+    { "@type": "Question", "name": "Quanto tempo a quiche dura na geladeira?", "acceptedAnswer": { "@type": "Answer", "text": "Até três dias, bem coberta. Tire da geladeira uns 20 minutos antes de esquentar." } },
+    { "@type": "Question", "name": "Dá para congelar?", "acceptedAnswer": { "@type": "Answer", "text": "Dá. Embale bem e congele por até dois meses. Descongele na geladeira de um dia para o outro e esquente no forno." } },
+    { "@type": "Question", "name": "Quais sabores não levam carne?", "acceptedAnswer": { "@type": "Answer", "text": "Quatro dos cinco: alho poró e gruyère, cogumelos e tomilho, abóbora e gorgonzola, e espinafre e ricota. A lorraine leva bacon." } },
+    { "@type": "Question", "name": "Posso retirar na segunda?", "acceptedAnswer": { "@type": "Answer", "text": "A loja fecha às segundas. Para um almoço de segunda, retire no domingo até as 17h e esquente na hora de servir." } }
+  ]
 }
-:root[data-theme="dark"] {
-  --fundo: #22170F;
-  --superficie: #2D1F15;
-  --realce: #3B2A1B;
-  --linha: #54402B;
-  --texto: #F3E4B8;
-  --texto-suave: #CDB487;
-  --crosta: #DA9A55;
-  --erro: #F0A47F;
-  --sombra: rgba(0, 0, 0, .55);
-  color-scheme: dark;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-body {
-  margin: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--fonte-texto);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap {
-  max-width: 1240px;
-  margin-inline: auto;
-  padding-left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--gutter-x), env(safe-area-inset-right, 0px));
-}
-
-h1, h2, h3 {
-  margin: 0;
-  font-family: var(--fonte-display);
-  text-wrap: balance;
-}
-h2 {
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  font-weight: 400;
-  font-stretch: 112%;
-  line-height: 1.1;
-  letter-spacing: -.015em;
-}
-p { margin: 0; }
-
-:focus-visible {
-  outline: 2px solid var(--crosta);
-  outline-offset: 3px;
-}
-
-/* Cabeçalho */
-.cabecalho-in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem 2rem;
-  padding-block: 1.25rem;
-}
-.marca {
-  display: flex;
-  align-items: baseline;
-  gap: .55rem;
-  color: inherit;
-  text-decoration: none;
-}
-.marca-nome {
-  font-family: var(--fonte-display);
-  font-stretch: 125%;
-  font-weight: 600;
-  font-size: 1.375rem;
-  letter-spacing: -.01em;
-}
-.marca-sub {
-  font-size: .9375rem;
-  color: var(--texto-suave);
-}
-.cabecalho nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.5rem;
-}
-.cabecalho nav a {
-  font-family: var(--fonte-display);
-  font-size: .9375rem;
-  color: var(--texto);
-  text-decoration: none;
-  padding-block: .2rem;
-  border-bottom: 1.5px solid transparent;
-  transition: border-color .3s ease;
-}
-.cabecalho nav a:hover { border-color: var(--crosta); }
-
-/* Vitrine: hero + fôrma + cardápio */
-.vitrine-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  grid-template-areas:
-    "hero vitrine"
-    "cardapio vitrine";
-  column-gap: clamp(2rem, 6vw, 6rem);
-  row-gap: clamp(3rem, 7vw, 5rem);
-  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem);
-}
-.hero { grid-area: hero; display: grid; gap: 1.5rem; align-content: start; }
-.hero h1 {
-  font-size: clamp(2.4rem, 1.2rem + 3.6vw, 4rem);
-  font-weight: 300;
-  font-stretch: 112%;
-  line-height: 1.03;
-  letter-spacing: -.025em;
-}
-.lead {
-  max-width: 32em;
-  font-size: 1.1875rem;
-  line-height: 1.6;
-  color: var(--texto-suave);
-}
-.acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
-  margin-top: .5rem;
-}
-
-.botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: .8rem 1.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--texto);
-  color: var(--fundo);
-  font-family: var(--fonte-display);
-  font-size: 1rem;
-  font-weight: 500;
-  font-stretch: 105%;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color .3s ease;
-}
-.botao:hover { background: var(--texto-suave); }
-.botao:disabled { opacity: .45; cursor: not-allowed; }
-.link {
-  font-family: var(--fonte-display);
-  font-size: 1rem;
-  color: var(--texto);
-  text-decoration: underline;
-  text-decoration-color: var(--crosta);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: .35em;
-  transition: text-underline-offset .3s ease;
-}
-.link:hover { text-underline-offset: .5em; }
-
-.vitrine {
-  grid-area: vitrine;
-  position: sticky;
-  top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
-  align-self: start;
-  margin: 0;
-  display: grid;
-  gap: 1rem;
-}
-.forma-btn {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.forma-btn:focus-visible { outline-offset: -4%; }
-.forma-btn canvas { display: block; width: 100%; height: 100%; }
-.vitrine figcaption {
-  display: grid;
-  gap: .15rem;
-  padding-left: 4%;
-}
-.legenda-nome {
-  font-family: var(--fonte-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  font-stretch: 108%;
-}
-.legenda-dica { font-size: .875rem; color: var(--texto-suave); }
-
-/* Cardápio */
-.cardapio { grid-area: cardapio; }
-.cardapio .nota {
-  margin-top: .75rem;
-  max-width: 34em;
-  color: var(--texto-suave);
-}
-.sabores {
-  list-style: none;
-  margin: 1.75rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: .25rem;
-}
-.sabor {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  grid-template-areas:
-    "marca linha"
-    ".     desc";
-  column-gap: 1rem;
-  row-gap: .3rem;
-  width: calc(100% + 1.7rem);
-  margin-inline: -.85rem;
-  padding: 1rem .85rem;
-  border: 0;
-  border-radius: 18px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color .45s ease;
-}
-.sabor:hover { background: color-mix(in srgb, var(--realce) 45%, transparent); }
-.sabor[aria-pressed="true"] { background: var(--realce); }
-.marca-forma {
-  grid-area: marca;
-  width: 1rem;
-  height: 1rem;
-  margin-top: .3rem;
-  border-radius: 50%;
-  border: 2.5px dotted var(--crosta);
-  transition: background-color .45s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
-}
-.sabor[aria-pressed="true"] .marca-forma {
-  background: var(--crosta);
-  transform: rotate(90deg);
-}
-.sabor-linha {
-  grid-area: linha;
-  display: flex;
-  align-items: baseline;
-  gap: .6rem;
-  min-width: 0;
-}
-.sabor-nome {
-  flex: 0 1 auto;
-  min-width: 0;
-  font-family: var(--fonte-display);
-  font-size: 1.1875rem;
-  font-weight: 500;
-  font-stretch: 108%;
-  line-height: 1.3;
-}
-.guia {
-  flex: 1 1 1.5rem;
-  min-width: 1rem;
-  border-bottom: 2px dotted var(--linha);
-  transform: translateY(-.3em);
-}
-.sabor-preco {
-  font-family: var(--fonte-display);
-  font-size: 1.0625rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.unidade { font-size: .8125rem; color: var(--texto-suave); }
-.sabor-desc {
-  grid-area: desc;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .2rem 1.5rem;
-  font-size: .96875rem;
-  line-height: 1.5;
-  color: var(--texto-suave);
-}
-.sabor-desc > span:first-child { flex: 1 1 16rem; max-width: 36em; }
-.sabor-inteira {
-  font-family: var(--fonte-display);
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Como assamos */
-.etapas-secao { background: var(--superficie); }
-.etapas-secao .wrap { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-.etapas-secao .intro { margin-top: .75rem; max-width: 34em; color: var(--texto-suave); }
-.etapas {
-  list-style: none;
-  margin: clamp(2rem, 5vw, 3.25rem) 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(2rem, 3.5vw, 3rem);
-}
-.etapa-num {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 2px dotted var(--crosta);
-  font-family: var(--fonte-display);
-  font-size: .875rem;
-  font-weight: 600;
-}
-.etapa-medida {
-  display: block;
-  margin: 1.1rem 0 .85rem;
-  font-family: var(--fonte-display);
-  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
-  font-weight: 300;
-  font-stretch: 118%;
-  line-height: 1;
-  letter-spacing: -.02em;
-  font-variant-numeric: tabular-nums;
-}
-.etapas h3 { font-size: 1.1875rem; font-weight: 500; font-stretch: 105%; }
-.etapas p { margin-top: .4rem; font-size: .96875rem; color: var(--texto-suave); }
-
-/* Encomendas */
-.encomendas .wrap { padding-block: clamp(4rem, 8vw, 7rem); }
-.encomendas-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
-.encomendas-texto { display: grid; gap: 1rem; }
-.encomendas-texto p { max-width: 30em; color: var(--texto-suave); }
-
-.pedido {
-  display: grid;
-  gap: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  border: 1px solid var(--linha);
-  border-radius: 28px;
-  background: var(--superficie);
-}
-.campos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem;
-}
-.campo-sabor { grid-column: 1 / -1; }
-.campo label, .campo .rotulo {
-  display: block;
-  margin-bottom: .4rem;
-  font-family: var(--fonte-display);
-  font-size: .875rem;
-  font-weight: 500;
-}
-.campo select, .campo input {
-  width: 100%;
-  min-height: 3rem;
-  padding: .7rem .9rem;
-  border: 1px solid var(--linha);
-  border-radius: 14px;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: var(--fonte-display);
-  font-size: 1rem;
-}
-.stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3rem;
-  padding: .25rem;
-  border: 1px solid var(--linha);
-  border-radius: 999px;
-  background: var(--fundo);
-}
-.stepper button {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--texto);
-  font-family: var(--fonte-display);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .3s ease;
-}
-.stepper button:hover:not(:disabled) { background: var(--realce); }
-.stepper button:disabled { opacity: .35; cursor: not-allowed; }
-.stepper output {
-  min-width: 2ch;
-  text-align: center;
-  font-family: var(--fonte-display);
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
-.erro { color: var(--erro); font-size: .9375rem; }
-.resumo {
-  display: grid;
-  gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 2px dotted var(--linha);
-}
-.total {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--fonte-display);
-}
-.total strong {
-  font-size: 1.75rem;
-  font-weight: 400;
-  font-stretch: 112%;
-  font-variant-numeric: tabular-nums;
-}
-.mensagem {
-  padding: 1rem 1.1rem;
-  border-radius: 16px;
-  background: var(--fundo);
-  font-size: .96875rem;
-  line-height: 1.55;
-}
-.resumo .botao { justify-self: start; }
-.status { min-height: 1.4em; font-size: .875rem; color: var(--texto-suave); }
-
-/* Rodapé */
-.rodape { border-top: 1px solid var(--linha); }
-.rodape-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
-  padding-block: 3rem;
-  font-size: .9375rem;
-  color: var(--texto-suave);
-}
-.rodape-grid .marca-nome { color: var(--texto); }
-.rodape-grid p { margin-top: .4rem; }
-.rodape-titulo {
-  font-size: .9375rem;
-  font-weight: 600;
-  font-stretch: 105%;
-  color: var(--texto);
-}
-
-/* Telas menores */
-@media (max-width: 960px) {
-  .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 860px) {
-  .vitrine-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "hero" "vitrine" "cardapio";
-  }
-  .vitrine { position: static; }
-  .forma-btn { max-width: 480px; }
-  .encomendas-grid { grid-template-columns: minmax(0, 1fr); }
-  .rodape-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .rodape-grid > :first-child { grid-column: 1 / -1; }
-}
-@media (max-width: 540px) {
-  .etapas { grid-template-columns: minmax(0, 1fr); }
-  .campos { grid-template-columns: minmax(0, 1fr); }
-  .rodape-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
-}
-</style>
+</script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+  <symbol id="i-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-hand-tap" viewBox="0 0 256 256"><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></symbol>
+  <symbol id="i-calendar-blank" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol>
+  <symbol id="i-storefront" viewBox="0 0 256 256"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></symbol>
+  <symbol id="i-chat-circle-text" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-quotes" viewBox="0 0 256 256"><path d="M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 256 256"><path d="M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"/></symbol>
+  <symbol id="i-thermometer-simple" viewBox="0 0 256 256"><path d="M136,153V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,104,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,128,232Z"/></symbol>
+  <symbol id="i-egg" viewBox="0 0 256 256"><path d="M186.66,59.56C168.47,32.29,146.54,16,128,16S87.53,32.29,69.34,59.56C50.7,87.54,40,121.23,40,152a88,88,0,0,0,176,0C216,121.23,205.3,87.54,186.66,59.56ZM128,224a72.08,72.08,0,0,1-72-72c0-27.69,9.72-58.15,26.66-83.56C97.19,46.64,115.41,32,128,32s30.81,14.64,45.34,36.44C190.28,93.85,200,124.31,200,152A72.08,72.08,0,0,1,128,224Z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 256 256"><path d="M173.79,51.48a221.25,221.25,0,0,0-41.67-34.34,8,8,0,0,0-8.24,0A221.25,221.25,0,0,0,82.21,51.48C54.59,80.48,40,112.47,40,144a88,88,0,0,0,176,0C216,112.47,201.41,80.48,173.79,51.48ZM96,184c0-27.67,22.53-47.28,32-54.3,9.48,7,32,26.63,32,54.3a32,32,0,0,1-64,0Zm77.27,15.93A47.8,47.8,0,0,0,176,184c0-44-42.09-69.79-43.88-70.86a8,8,0,0,0-8.24,0C122.09,114.21,80,140,80,184a47.8,47.8,0,0,0,2.73,15.93A71.88,71.88,0,0,1,56,144c0-34.41,20.4-63.15,37.52-81.19A216.21,216.21,0,0,1,128,33.54a215.77,215.77,0,0,1,34.48,29.27C193.49,95.5,200,125,200,144A71.88,71.88,0,0,1,173.27,199.93Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 256 256"><path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.93,116.21,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22.09-36.47,74.6-56.44,141.31-54.06C210.2,114.89,190.22,167.41,153.75,189.5Z"/></symbol>
+</svg>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="cabecalho">
-  <div class="wrap cabecalho-in">
-    <a class="marca" href="#topo">
+<header class="nav" id="nav">
+  <nav class="nav-barra" aria-label="Principal">
+    <a class="marca" href="#topo" aria-label="Fôrma Quicharia, início">
+      <img src="favicon.svg" alt="" width="24" height="24">
       <span class="marca-nome">Fôrma</span>
-      <span class="marca-sub">quicharia</span>
     </a>
-    <nav aria-label="Seções da página">
-      <a href="#cardapio">Cardápio</a>
-      <a href="#como-assamos">Como assamos</a>
-      <a href="#encomendas">Encomendas</a>
-    </nav>
-  </div>
+    <ul class="nav-links">
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#como-assamos">Como assamos</a></li>
+      <li><a href="#encomendas">Encomendas</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <a class="botao botao-sm nav-cta" href="#encomendas">Encomendar</a>
+    <button class="nav-alternar" type="button" aria-expanded="false" aria-controls="painel" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </nav>
 </header>
 
-<main id="topo">
-  <div class="wrap vitrine-grid">
-    <div class="hero">
-      <h1>Quiche assada até o centro tremer.</h1>
-      <p class="lead">Massa amanteigada, creme de ovos e forno baixo. Vendemos por fatia no balcão e inteira por encomenda, na fôrma canelada de 24&nbsp;cm.</p>
-      <div class="acoes">
-        <a class="botao" href="#encomendas">Encomendar uma inteira</a>
-        <a class="link" href="#cardapio">Ver o cardápio de hoje</a>
-      </div>
-    </div>
+<nav class="painel" id="painel" aria-label="Menu">
+  <ul>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#como-assamos">Como assamos</a></li>
+    <li><a href="#encomendas">Encomendas</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+    <li><a class="botao botao-lg" href="#encomendas">Encomendar uma inteira</a></li>
+  </ul>
+</nav>
 
-    <figure class="vitrine">
-      <button type="button" class="forma-btn" id="forma-btn" aria-label="Balançar a quiche de alho-poró e gruyère">
+<main id="conteudo" tabindex="-1">
+  <div class="container vitrine-grid" id="topo">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <h1 class="hero-titulo" id="hero-titulo">Quiche assada até<br> o centro tremer</h1>
+      <p class="hero-sub">Massa amanteigada, creme de ovos e forno baixo. Vendemos por fatia no balcão e inteira por encomenda, na fôrma canelada de 24&nbsp;cm que rende oito fatias.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-lg" href="#encomendas">Encomendar uma inteira <svg class="icone" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <ul class="prova" aria-label="Informações da loja">
+        <li><svg class="icone-sm" aria-hidden="true"><use href="#i-clock"/></svg>Fornadas às 8h, 11h e 15h</li>
+        <li><svg class="icone-sm" aria-hidden="true"><use href="#i-map-pin"/></svg>Rua Mourato Coelho, 214, Pinheiros</li>
+      </ul>
+    </section>
+
+    <figure class="vitrine" id="vitrine">
+      <button type="button" class="palco" id="palco" aria-label="Balançar a quiche de alho poró e gruyère" aria-describedby="dica">
+        <span class="esqueleto" aria-hidden="true"></span>
+        <picture aria-hidden="true">
+          <source srcset="img/quiche-alho-poro-escuro.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="img/quiche-alho-poro-claro.webp" alt="" width="1200" height="960" fetchpriority="high" decoding="async">
+        </picture>
         <canvas id="quiche" aria-hidden="true"></canvas>
       </button>
-      <figcaption>
-        <span class="legenda-nome" id="legenda-nome">Alho-poró e gruyère</span>
-        <span class="legenda-dica">Toque na quiche para ver o centro tremer.</span>
+      <figcaption class="legenda">
+        <span class="legenda-texto">
+          <span class="legenda-nome" id="legenda-nome">Alho poró e gruyère</span>
+          <span class="legenda-preco" id="legenda-preco">R$ 24 a fatia · R$ 170 a inteira</span>
+        </span>
+        <span class="dica" id="dica"><svg class="icone-sm" aria-hidden="true"><use href="#i-hand-tap"/></svg><span id="dica-texto">Toque para ver o centro tremer</span></span>
       </figcaption>
+      <div class="atalhos" id="atalhos" role="group" aria-label="Escolher sabor"></div>
     </figure>
 
-    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
-      <h2 id="cardapio-titulo">Cardápio de hoje</h2>
-      <p class="nota">Fornadas às 8h, 11h e 15h. Escolha um sabor para ver o recheio na fôrma.</p>
-      <ul class="sabores" id="sabores"></ul>
+    <section class="cardapio revelar" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="secao-cabeca">
+        <h2 class="titulo" id="cardapio-titulo">Cardápio de hoje</h2>
+        <p class="apoio">Cinco sabores, todos na mesma massa. Escolha um para ver o recheio na fôrma.</p>
+      </div>
+      <ul class="sabores" id="sabores" aria-label="Sabores"></ul>
+      <p class="cardapio-nota"><svg class="icone-sm" aria-hidden="true"><use href="#i-clock"/></svg>Fatias no balcão enquanto durarem as fornadas do dia.</p>
     </section>
   </div>
 
-  <section class="etapas-secao" id="como-assamos" aria-labelledby="etapas-titulo">
-    <div class="wrap">
-      <h2 id="etapas-titulo">Como assamos</h2>
-      <p class="intro">Cada fôrma leva uma noite e uma manhã para ficar pronta.</p>
-      <ol class="etapas">
-        <li>
-          <span class="etapa-num" aria-hidden="true">1</span>
-          <span class="etapa-medida">12 h</span>
-          <h3>A massa descansa</h3>
-          <p>Farinha, manteiga gelada e uma gema. A massa passa a noite na geladeira antes de ser aberta na fôrma.</p>
+  <section class="frase" aria-label="O que nos guia">
+    <div class="container">
+      <p id="frase">Borda firme, fundo sequinho e um centro que <span class="destaque">ainda treme</span> quando chega à sua mesa</p>
+    </div>
+  </section>
+
+  <section class="secao processo" id="como-assamos" aria-labelledby="processo-titulo">
+    <div class="container">
+      <div class="secao-cabeca revelar">
+        <h2 class="titulo" id="processo-titulo">Como assamos</h2>
+        <p class="apoio">Cada fôrma leva uma noite e uma manhã para ficar pronta. Esse tempo aparece na textura de cada fatia.</p>
+      </div>
+      <ol class="blocos">
+        <li class="bloco revelar">
+          <div class="bloco-topo">
+            <span class="rotulo-etapa">Etapa 1</span>
+            <span class="bloco-icone"><svg class="icone" aria-hidden="true"><use href="#i-timer"/></svg></span>
+          </div>
+          <span class="bloco-medida">12 h</span>
+          <div class="regua" aria-hidden="true">
+            <span class="regua-marcas"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></span>
+            <span class="regua-legenda"><span>Noite</span><span>Manhã</span></span>
+          </div>
+          <div class="bloco-texto">
+            <h3>Massa que não encolhe na fôrma</h3>
+            <p>Farinha, manteiga gelada e uma gema. A massa descansa a noite toda na geladeira antes de ser aberta.</p>
+          </div>
         </li>
-        <li>
-          <span class="etapa-num" aria-hidden="true">2</span>
-          <span class="etapa-medida">190 °C</span>
-          <h3>Pré-assada às cegas</h3>
-          <p>A massa vai vazia ao forno por 18 minutos, com feijões por cima, para o fundo ficar sequinho.</p>
+        <li class="bloco revelar">
+          <div class="bloco-topo">
+            <span class="rotulo-etapa">Etapa 2</span>
+            <span class="bloco-icone"><svg class="icone" aria-hidden="true"><use href="#i-thermometer-simple"/></svg></span>
+          </div>
+          <span class="bloco-medida">190 °C</span>
+          <div class="bloco-texto">
+            <h3>Fundo sequinho, sem massa crua</h3>
+            <p>A massa vai vazia ao forno por 18 minutos, com feijões por cima, antes de receber o recheio.</p>
+          </div>
         </li>
-        <li>
-          <span class="etapa-num" aria-hidden="true">3</span>
-          <span class="etapa-medida">3 ovos</span>
-          <h3>O creme</h3>
-          <p>Três ovos, 200&nbsp;ml de creme de leite e 150&nbsp;ml de leite por fôrma, com noz-moscada ralada na hora.</p>
+        <li class="bloco revelar">
+          <div class="bloco-topo">
+            <span class="rotulo-etapa">Etapa 3</span>
+            <span class="bloco-icone"><svg class="icone" aria-hidden="true"><use href="#i-egg"/></svg></span>
+          </div>
+          <span class="bloco-medida">3 ovos</span>
+          <div class="bloco-texto">
+            <h3>Creme liso e firme na medida</h3>
+            <p>Três ovos, 200&nbsp;ml de creme de leite e 150&nbsp;ml de leite por fôrma, com noz moscada ralada na hora.</p>
+          </div>
         </li>
-        <li>
-          <span class="etapa-num" aria-hidden="true">4</span>
-          <span class="etapa-medida">160 °C</span>
-          <h3>Forno baixo</h3>
-          <p>Cerca de 35 minutos. Sai do forno quando a borda firma e o centro ainda treme ao balançar a fôrma.</p>
+        <li class="bloco revelar">
+          <div class="bloco-topo">
+            <span class="rotulo-etapa">Etapa 4</span>
+            <span class="bloco-icone"><svg class="icone" aria-hidden="true"><use href="#i-flame"/></svg></span>
+          </div>
+          <span class="bloco-medida">160 °C</span>
+          <div class="regua" aria-hidden="true">
+            <span class="regua-marcas"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i class="forte" style="--i:29"></i><i class="forte" style="--i:30"></i><i class="forte" style="--i:31"></i><i class="forte" style="--i:32"></i><i class="forte" style="--i:33"></i><i class="forte" style="--i:34"></i></span>
+            <span class="regua-legenda"><span>0 min</span><span>Borda firme, centro tremendo · 35 min</span></span>
+          </div>
+          <div class="bloco-texto">
+            <h3>Centro macio que ainda treme</h3>
+            <p>Cerca de 35 minutos em forno baixo. Sai quando a borda firma e o centro ainda balança na fôrma.</p>
+          </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="encomendas" id="encomendas" aria-labelledby="encomendas-titulo">
-    <div class="wrap encomendas-grid">
-      <div class="encomendas-texto">
-        <h2 id="encomendas-titulo">Encomende uma inteira</h2>
-        <p>A quiche inteira vem na fôrma de 24&nbsp;cm e rende oito fatias. Pedimos um dia de antecedência, e a retirada é na loja a partir das 11h.</p>
-        <p>Escolha o sabor, a quantidade e o dia. A mensagem fica pronta para você enviar pelo WhatsApp da loja.</p>
+  <!-- Depoimentos de exemplo para esta quicharia fictícia. Troque por avaliações reais antes de publicar um negócio de verdade. -->
+  <section class="secao" id="depoimentos" aria-labelledby="depoimentos-titulo">
+    <div class="container">
+      <div class="secao-cabeca revelar">
+        <h2 class="titulo" id="depoimentos-titulo">Quem já levou para casa</h2>
+        <p class="apoio">Mensagens que recebemos depois da retirada.</p>
+      </div>
+      <div class="depoimentos-grade">
+        <figure class="depoimento depoimento-destaque revelar">
+          <blockquote>
+            <svg class="icone-lg" aria-hidden="true"><use href="#i-quotes"/></svg>
+            <p>Levei duas de alho poró para o almoço de domingo da família. A borda continuou crocante até a última fatia, e sobrou só a fôrma.</p>
+          </blockquote>
+          <div class="depoimento-rodape">
+            <figcaption class="autor">
+              <span class="avatar" aria-hidden="true">MT</span>
+              <span><span class="autor-nome">Marina Toledo</span><br><span class="autor-local">Vila Madalena</span></span>
+            </figcaption>
+            <span class="pedido-chip">
+              <picture>
+                <source srcset="img/quiche-alho-poro-escuro.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+                <img src="img/quiche-alho-poro-claro.webp" alt="" width="60" height="48" loading="lazy" decoding="async">
+              </picture>
+              <span><span class="pedido-chip-rotulo">Pedido</span><br>2 inteiras de alho poró</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="depoimento revelar">
+          <blockquote>
+            <svg class="icone-lg" aria-hidden="true"><use href="#i-quotes"/></svg>
+            <p>A lorraine é a que eu levo quando vou visitar alguém. Rende oito fatias de verdade, não oito fatias finas.</p>
+          </blockquote>
+          <figcaption class="autor">
+            <span class="avatar" aria-hidden="true">RI</span>
+            <span><span class="autor-nome">Rafael Ikeda</span><br><span class="autor-local">Pinheiros</span></span>
+          </figcaption>
+        </figure>
+        <figure class="depoimento revelar">
+          <blockquote>
+            <svg class="icone-lg" aria-hidden="true"><use href="#i-quotes"/></svg>
+            <p>Encomendei na quinta e retirei na sexta às 11h. A de abóbora com gorgonzola virou pedido fixo do escritório.</p>
+          </blockquote>
+          <figcaption class="autor">
+            <span class="avatar" aria-hidden="true">BS</span>
+            <span><span class="autor-nome">Beatriz Sarmento</span><br><span class="autor-local">Alto de Pinheiros</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao encomendas" id="encomendas" aria-labelledby="encomendas-titulo">
+    <div class="container encomendas-grade">
+      <div class="revelar">
+        <div class="secao-cabeca">
+          <h2 class="titulo" id="encomendas-titulo">Encomende uma inteira</h2>
+          <p class="apoio">A quiche inteira vem na fôrma de 24&nbsp;cm e rende oito fatias. Pedimos um dia de antecedência.</p>
+        </div>
+        <ol class="passos" aria-label="Como funciona">
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="#i-calendar-blank"/></svg></span>
+            <div><h3>Escolha sabor, quantidade e dia</h3><p>Até seis quiches por pedido, para retirar a partir de amanhã.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="#i-chat-circle-text"/></svg></span>
+            <div><h3>Envie a mensagem pelo WhatsApp</h3><p>O texto fica pronto no formulário. É só copiar e colar na conversa com a loja.</p></div>
+          </li>
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="#i-storefront"/></svg></span>
+            <div><h3>Retire na loja a partir das 11h</h3><p>Rua Mourato Coelho, 214, em Pinheiros, de terça a domingo.</p></div>
+          </li>
+        </ol>
+        <p class="garantia">
+          <svg class="icone" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          <span><strong>Nada é cobrado nesta página.</strong> O pedido só vale depois que você fala com a loja, e até lá dá para trocar o sabor ou o dia.</span>
+        </p>
       </div>
 
-      <form class="pedido" id="pedido" novalidate>
+      <form class="pedido revelar" id="pedido" novalidate aria-labelledby="pedido-titulo">
+        <h3 class="pedido-titulo" id="pedido-titulo">Seu pedido</h3>
         <div class="campos">
           <div class="campo campo-sabor">
             <label for="pedido-sabor">Sabor</label>
-            <select id="pedido-sabor"></select>
+            <div class="controle">
+              <select id="pedido-sabor"></select>
+              <svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg>
+            </div>
           </div>
           <div class="campo">
             <span class="rotulo" id="qtd-rotulo">Quantidade</span>
-            <div class="stepper" role="group" aria-labelledby="qtd-rotulo">
-              <button type="button" id="qtd-menos" aria-label="Diminuir quantidade">−</button>
+            <div class="contador" role="group" aria-labelledby="qtd-rotulo">
+              <button type="button" id="qtd-menos" aria-label="Diminuir quantidade"><svg class="icone" aria-hidden="true"><use href="#i-minus"/></svg></button>
               <output id="qtd" aria-live="polite">1</output>
-              <button type="button" id="qtd-mais" aria-label="Aumentar quantidade">+</button>
+              <button type="button" id="qtd-mais" aria-label="Aumentar quantidade"><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg></button>
             </div>
           </div>
           <div class="campo">
             <label for="pedido-data">Retirada</label>
-            <input type="date" id="pedido-data">
+            <input type="date" id="pedido-data" required aria-describedby="pedido-erro">
           </div>
         </div>
-        <p class="erro" id="pedido-erro" role="alert" hidden></p>
+        <p class="erro" id="pedido-erro" role="alert" hidden><svg class="icone-sm" aria-hidden="true"><use href="#i-warning-circle"/></svg><span id="pedido-erro-texto"></span></p>
+        <div class="divisor" aria-hidden="true"></div>
         <div class="resumo">
-          <div class="total"><span>Total</span><strong id="pedido-total">R$&nbsp;170</strong></div>
-          <p class="mensagem" id="pedido-mensagem"></p>
-          <button type="submit" class="botao" id="copiar">Copiar mensagem</button>
+          <div class="total"><span>Total</span><strong id="pedido-total">R$ 170</strong></div>
+          <span class="mensagem-rotulo" id="mensagem-rotulo">Mensagem pronta</span>
+          <p class="mensagem" id="pedido-mensagem" aria-labelledby="mensagem-rotulo"></p>
+          <button type="submit" class="botao" id="copiar"><svg class="icone" aria-hidden="true"><use href="#i-copy"/></svg>Copiar mensagem</button>
           <p class="status" id="copiar-status" aria-live="polite"></p>
         </div>
       </form>
     </div>
   </section>
+
+  <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
+    <div class="container faq-grade">
+      <div class="secao-cabeca revelar">
+        <h2 class="titulo" id="duvidas-titulo">Dúvidas frequentes</h2>
+        <p class="apoio">Não achou o que procurava? Pergunte no balcão ou na mensagem da encomenda.</p>
+      </div>
+      <div class="perguntas revelar">
+        <details class="pergunta">
+          <summary>Com quanto tempo de antecedência preciso encomendar?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">Pedimos um dia de antecedência. A retirada é na loja, a partir das 11h.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Vocês entregam?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">Por enquanto, não. As encomendas são retiradas na loja, na Rua Mourato Coelho, 214, em Pinheiros.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quantas pessoas uma quiche inteira serve?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">A fôrma de 24&nbsp;cm rende oito fatias. Como prato principal, com salada, serve de quatro a seis pessoas. Num lanche ou numa mesa de petiscos, serve até oito.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Como esquentar a quiche?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">No forno a 160&nbsp;°C, por 10 a 12 minutos, sem cobrir. Assim o creme esquenta por igual e a massa continua crocante.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quanto tempo a quiche dura na geladeira?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">Até três dias, bem coberta. Tire da geladeira uns 20 minutos antes de esquentar.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Dá para congelar?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">Dá. Embale bem e congele por até dois meses. Descongele na geladeira de um dia para o outro e esquente no forno.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Quais sabores não levam carne?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">Quatro dos cinco: alho poró e gruyère, cogumelos e tomilho, abóbora e gorgonzola, e espinafre e ricota. A lorraine leva bacon.</p>
+        </details>
+        <details class="pergunta">
+          <summary>Posso retirar na segunda?<svg class="icone" aria-hidden="true"><use href="#i-caret-down"/></svg></summary>
+          <p class="resposta">A loja fecha às segundas. Para um almoço de segunda, retire no domingo até as 17h e esquente na hora de servir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-final" aria-labelledby="chamada-titulo">
+    <div class="container">
+      <div class="chamada revelar">
+        <div class="chamada-texto">
+          <h2 id="chamada-titulo">A próxima fornada<br> pode ser a sua</h2>
+          <p>Escolha o sabor e o dia da retirada. A mensagem fica pronta em menos de um minuto.</p>
+          <a class="botao botao-lg" href="#encomendas">Encomendar uma inteira <svg class="icone" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <picture class="chamada-foto">
+          <source srcset="img/quiche-lorraine-escuro.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="img/quiche-lorraine-claro.webp" alt="Quiche lorraine com uma fatia cortada, mostrando o creme e o bacon por dentro" width="1200" height="960" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape">
-  <div class="wrap rodape-grid">
-    <div>
-      <span class="marca-nome">Fôrma</span>
-      <p>Quiches por fatia e inteiras, assadas todos os dias de terça a domingo.</p>
+  <div class="container">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="marca" href="#topo" aria-label="Fôrma Quicharia, voltar ao topo">
+          <img src="favicon.svg" alt="" width="24" height="24">
+          <span class="marca-nome">Fôrma</span>
+        </a>
+        <p>Quiches por fatia e inteiras, assadas todos os dias de terça a domingo.</p>
+      </div>
+      <div>
+        <h2>Endereço</h2>
+        <address>Rua Mourato Coelho, 214<br>Pinheiros, São Paulo</address>
+      </div>
+      <div>
+        <h2>Horário</h2>
+        <ul>
+          <li>Terça a sexta, das 8h às 19h</li>
+          <li>Sábado e domingo, das 9h às 17h</li>
+          <li>Fechado às segundas</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="privacidade.html">Política de privacidade</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h2 class="rodape-titulo">Endereço</h2>
-      <p>Rua Mourato Coelho, 214<br>Pinheiros, São Paulo</p>
-    </div>
-    <div>
-      <h2 class="rodape-titulo">Horário</h2>
-      <p>Terça a sexta, das 8h às 19h<br>Sábado e domingo, das 9h às 17h<br>Fechado às segundas</p>
+    <div class="rodape-base">
+      <span>© <span id="ano">2026</span> Fôrma Quicharia</span>
+      <span>Assada em Pinheiros, São Paulo</span>
     </div>
   </div>
 </footer>
 
-<script>
-(() => {
-  const SABORES = [
-    { nome: 'Alho-poró e gruyère', desc: 'Alho-poró refogado devagar na manteiga até ficar adocicado, com gruyère curado por cima.', fatia: 24, inteira: 170, seed: 11,
-      recheio: [ { tipo: 'gratinado', n: 9, s: [.13, .2] }, { tipo: 'anel', n: 15, s: [.07, .1] } ] },
-    { nome: 'Lorraine', desc: 'Bacon defumado em cubos, cebola e noz-moscada. A receita clássica da casa.', fatia: 26, inteira: 185, seed: 23,
-      recheio: [ { tipo: 'gratinado', n: 6, s: [.12, .18] }, { tipo: 'cebola', n: 10, s: [.08, .11] }, { tipo: 'cubo', n: 24, s: [.042, .058] } ] },
-    { nome: 'Cogumelos e tomilho', desc: 'Shiitake e paris salteados, tomilho fresco e queijo meia-cura.', fatia: 25, inteira: 178, seed: 37,
-      recheio: [ { tipo: 'gratinado', n: 5, s: [.12, .17] }, { tipo: 'cogumelo', n: 11, s: [.1, .13] }, { tipo: 'tomilho', n: 34, s: [.012, .02] } ] },
-    { nome: 'Abóbora e gorgonzola', desc: 'Cabotiá assada em cubos, gorgonzola esfarelado e folhas de sálvia.', fatia: 24, inteira: 170, seed: 41,
-      recheio: [ { tipo: 'abobora', n: 15, s: [.05, .068] }, { tipo: 'gorgonzola', n: 11, s: [.04, .065] }, { tipo: 'salvia', n: 6, s: [.075, .095] } ] },
-    { nome: 'Espinafre e ricota', desc: 'Espinafre, ricota fresca e raspas de limão-siciliano.', fatia: 22, inteira: 155, seed: 53,
-      recheio: [ { tipo: 'espinafre', n: 12, s: [.08, .115] }, { tipo: 'ricota', n: 10, s: [.05, .075] }, { tipo: 'raspa', n: 22, s: [.03, .045] } ] },
-  ];
-
-  const TAU = Math.PI * 2;
-  const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR');
-  const mqReduz = matchMedia('(prefers-reduced-motion: reduce)');
-  let reduz = mqReduz.matches;
-  mqReduz.addEventListener?.('change', (e) => { reduz = e.matches; });
-
-  /* ---------- Recheio gerado com semente fixa ---------- */
-  function rng(seed) {
-    let a = seed >>> 0;
-    return () => {
-      a = (a + 0x6D2B79F5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  const MIUDOS = new Set(['gratinado', 'tomilho', 'raspa']);
-
-  function gerarRecheio(sabor) {
-    const r = rng(sabor.seed);
-    const itens = [];
-    sabor.recheio.forEach((grupo, g) => {
-      for (let i = 0; i < grupo.n; i++) {
-        const s = grupo.s[0] + r() * (grupo.s[1] - grupo.s[0]);
-        let pos = null;
-        for (let tent = 0; tent < 90 && !pos; tent++) {
-          const ang = r() * TAU;
-          const rad = Math.sqrt(r()) * (0.86 - s * 0.6);
-          const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
-          const livre = itens.every((o) => {
-            const d = Math.hypot(o.x - x, o.y - y);
-            if (o.g === g) return d > (o.s + s) * 0.95;
-            if (MIUDOS.has(o.tipo) || MIUDOS.has(grupo.tipo)) return true;
-            return d > (o.s + s) * 0.7;
-          });
-          if (livre) pos = { x, y };
-        }
-        if (!pos) continue;
-        const pts = Array.from({ length: 8 }, () => 0.72 + r() * 0.42);
-        itens.push({ tipo: grupo.tipo, g, x: pos.x, y: pos.y, s, rot: r() * TAU, v: r(), pts });
-      }
-    });
-    return itens;
-  }
-
-  const manchas = (() => {
-    const r = rng(7);
-    return Array.from({ length: 30 }, () => {
-      const ang = r() * TAU, rad = Math.sqrt(r()) * 0.95;
-      return { x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, r: 0.06 + r() * 0.15, a: 0.06 + r() * 0.13 };
-    });
-  })();
-
-  /* ---------- Desenho ---------- */
-  const cv = document.getElementById('quiche');
-  const ctx = cv.getContext('2d');
-  let S = 0;
-
-  function caminho() { ctx.beginPath(); }
-  function rr(x, y, w, h, raio) {
-    caminho();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, raio); else ctx.rect(x, y, w, h);
-  }
-  function blob(pts, s) {
-    const n = pts.length;
-    const P = pts.map((k, i) => { const a = i / n * TAU; return [Math.cos(a) * k * s, Math.sin(a) * k * s]; });
-    caminho();
-    ctx.moveTo((P[0][0] + P[n - 1][0]) / 2, (P[0][1] + P[n - 1][1]) / 2);
-    for (let i = 0; i < n; i++) {
-      const p = P[i], q = P[(i + 1) % n];
-      ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
-    }
-    ctx.closePath();
-  }
-  function folha(s, larg) {
-    caminho();
-    ctx.moveTo(-s, 0);
-    ctx.quadraticCurveTo(0, -s * larg * 1.6, s, 0);
-    ctx.quadraticCurveTo(0, s * larg * 1.6, -s, 0);
-    ctx.closePath();
-  }
-  function nervura(s, cor) {
-    caminho();
-    ctx.moveTo(-s * 0.85, 0);
-    ctx.lineTo(s * 0.8, 0);
-    ctx.lineWidth = s * 0.06;
-    ctx.strokeStyle = cor;
-    ctx.stroke();
-  }
-  function cogumeloPath(s) {
-    caminho();
-    ctx.moveTo(-s, -s * 0.05);
-    ctx.quadraticCurveTo(-s, -s * 1.05, 0, -s * 1.05);
-    ctx.quadraticCurveTo(s, -s * 1.05, s, -s * 0.05);
-    ctx.quadraticCurveTo(s * 0.7, s * 0.14, s * 0.32, s * 0.1);
-    ctx.lineTo(s * 0.36, s * 0.9);
-    ctx.quadraticCurveTo(0, s * 1.02, -s * 0.36, s * 0.9);
-    ctx.lineTo(-s * 0.32, s * 0.1);
-    ctx.quadraticCurveTo(-s * 0.7, s * 0.14, -s, -s * 0.05);
-    ctx.closePath();
-  }
-
-  const FORMAS = {
-    gratinado(it) { blob(it.pts, it.s); ctx.fillStyle = 'rgba(190,124,52,.40)'; ctx.fill(); },
-    anel(it) {
-      const s = it.s;
-      caminho(); ctx.ellipse(0, 0, s, s * 0.92, 0, 0, TAU);
-      ctx.lineWidth = s * 0.32; ctx.strokeStyle = '#C2AE5E'; ctx.stroke();
-      caminho(); ctx.ellipse(0, 0, s * 0.55, s * 0.5, 0, 0, TAU);
-      ctx.lineWidth = s * 0.16; ctx.strokeStyle = '#DCCB86'; ctx.stroke();
-      caminho(); ctx.ellipse(0, 0, s * 1.15, s * 1.07, 0, 0, TAU);
-      ctx.lineWidth = s * 0.05; ctx.strokeStyle = 'rgba(120,100,40,.35)'; ctx.stroke();
-    },
-    cebola(it) {
-      const s = it.s;
-      caminho(); ctx.arc(0, 0, s, -0.9, 1.1);
-      ctx.lineWidth = s * 0.22; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(250,240,205,.92)'; ctx.stroke();
-    },
-    cubo(it) {
-      const s = it.s;
-      rr(-s, -s * 0.85, s * 2, s * 1.7, s * 0.35); ctx.fillStyle = '#8A4A28'; ctx.fill();
-      rr(-s * 0.7, -s * 0.6, s * 1.2, s * 0.55, s * 0.25); ctx.fillStyle = 'rgba(214,140,100,.55)'; ctx.fill();
-    },
-    cogumelo(it) {
-      const s = it.s;
-      cogumeloPath(s); ctx.fillStyle = '#7E5434'; ctx.fill();
-      ctx.save(); ctx.scale(0.8, 0.8); cogumeloPath(s); ctx.fillStyle = '#CBA77F'; ctx.fill(); ctx.restore();
-    },
-    tomilho(it) {
-      const s = it.s;
-      caminho(); ctx.ellipse(0, 0, s * 1.6, s * 0.8, 0, 0, TAU); ctx.fillStyle = '#7C7436'; ctx.fill();
-    },
-    abobora(it) {
-      const s = it.s;
-      rr(-s, -s, s * 2, s * 2, s * 0.45); ctx.fillStyle = '#DB9236'; ctx.fill();
-      rr(-s * 0.65, -s * 0.7, s * 1.1, s * 0.6, s * 0.3); ctx.fillStyle = 'rgba(246,196,110,.7)'; ctx.fill();
-    },
-    gorgonzola(it) {
-      const s = it.s;
-      blob(it.pts, s); ctx.fillStyle = '#F7F0DC'; ctx.fill();
-      ctx.fillStyle = 'rgba(120,128,112,.55)';
-      for (let j = 0; j < 3; j++) {
-        caminho();
-        ctx.arc(Math.cos(j * 2.1 + it.v * 6) * s * 0.4, Math.sin(j * 2.1 + it.v * 6) * s * 0.35, s * 0.12, 0, TAU);
-        ctx.fill();
-      }
-    },
-    salvia(it) { folha(it.s, 0.42); ctx.fillStyle = '#8B8954'; ctx.fill(); nervura(it.s, 'rgba(232,226,182,.55)'); },
-    espinafre(it) { folha(it.s, 0.55); ctx.fillStyle = '#5F6434'; ctx.fill(); nervura(it.s, 'rgba(172,178,112,.5)'); },
-    ricota(it) { blob(it.pts, it.s); ctx.fillStyle = '#FCF8EA'; ctx.fill(); },
-    raspa(it) {
-      const s = it.s;
-      caminho(); ctx.moveTo(-s * 0.5, 0); ctx.quadraticCurveTo(0, -s * 0.35, s * 0.5, 0);
-      ctx.lineWidth = s * 0.22; ctx.lineCap = 'round'; ctx.strokeStyle = '#EBC43E'; ctx.stroke();
-    },
-  };
-
-  /* ---------- O tremor: impulsos amortecidos, mais fortes no centro ---------- */
-  const FREQ = 1.5;      // Hz
-  const AMORT = 0.95;    // s
-  const impulsos = [];
-  let transicao = null;
-
-  function deslocamento(x, y, agora) {
-    if (!impulsos.length) return [0, 0];
-    const r = Math.min(1, Math.hypot(x, y));
-    const peso = Math.cos(r * Math.PI / 2) ** 2;
-    let ox = 0, oy = 0;
-    for (const im of impulsos) {
-      const t = (agora - im.t0) / 1000;
-      if (t < 0) continue;
-      const env = Math.exp(-t / AMORT) * (1 - Math.exp(-t / 0.08));
-      const a = im.amp * env * Math.sin(TAU * FREQ * t - 1.4 * r) * peso;
-      ox += im.dx * a;
-      oy += im.dy * a;
-    }
-    return [ox, oy];
-  }
-
-  function lerSombra() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--sombra').trim() || 'rgba(92,56,20,.3)';
-  }
-
-  function desenharItens(itens, agora, alpha, escala) {
-    for (const it of itens) {
-      const [ox, oy] = deslocamento(it.x, it.y, agora);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(it.x + ox, it.y + oy);
-      ctx.rotate(it.rot + ox * 1.5);
-      ctx.scale(escala, escala);
-      if (!MIUDOS.has(it.tipo)) {
-        ctx.shadowColor = 'rgba(110,64,22,.28)';
-        ctx.shadowBlur = S * 0.006;
-        ctx.shadowOffsetY = S * 0.003;
-      }
-      FORMAS[it.tipo](it);
-      ctx.restore();
-    }
-  }
-
-  const NFL = 30;
-  function desenhar(agora) {
-    if (!S) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, S, S);
-    const R = S * 0.45, Rin = R * 0.835;
-
-    ctx.save();
-    ctx.translate(S / 2, S / 2);
-
-    // borda canelada
-    const borda = new Path2D();
-    for (let i = 0; i <= 720; i++) {
-      const th = i / 720 * TAU;
-      const r = R * (0.972 + 0.028 * Math.abs(Math.cos(NFL * th / 2)));
-      const x = Math.cos(th) * r, y = Math.sin(th) * r;
-      if (i === 0) borda.moveTo(x, y); else borda.lineTo(x, y);
-    }
-    borda.closePath();
-    ctx.save();
-    ctx.shadowColor = lerSombra();
-    ctx.shadowBlur = S * 0.05;
-    ctx.shadowOffsetY = S * 0.022;
-    ctx.fillStyle = '#B97C3D';
-    ctx.fill(borda);
-    ctx.restore();
-    const gb = ctx.createRadialGradient(0, 0, Rin * 0.95, 0, 0, R);
-    gb.addColorStop(0, '#E7B977');
-    gb.addColorStop(0.45, '#CF9350');
-    gb.addColorStop(1, '#A86C34');
-    ctx.fillStyle = gb;
-    ctx.fill(borda);
-
-    ctx.lineWidth = Math.max(1, S * 0.0028);
-    ctx.lineCap = 'round';
-    for (let k = 0; k < NFL; k++) {
-      const vale = (2 * k + 1) * Math.PI / NFL;
-      const pico = 2 * k * Math.PI / NFL;
-      ctx.strokeStyle = 'rgba(110,62,24,.22)';
-      caminho(); ctx.moveTo(Math.cos(vale) * Rin * 1.04, Math.sin(vale) * Rin * 1.04); ctx.lineTo(Math.cos(vale) * R * 0.96, Math.sin(vale) * R * 0.96); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,228,172,.30)';
-      caminho(); ctx.moveTo(Math.cos(pico) * Rin * 1.05, Math.sin(pico) * Rin * 1.05); ctx.lineTo(Math.cos(pico) * R * 0.97, Math.sin(pico) * R * 0.97); ctx.stroke();
-    }
-    caminho(); ctx.arc(0, 0, Rin * 1.012, 0, TAU);
-    ctx.lineWidth = S * 0.012; ctx.strokeStyle = 'rgba(246,214,150,.55)'; ctx.stroke();
-
-    // creme
-    ctx.save();
-    caminho(); ctx.arc(0, 0, Rin, 0, TAU); ctx.clip();
-    const gc = ctx.createRadialGradient(-Rin * 0.15, -Rin * 0.2, Rin * 0.05, 0, 0, Rin);
-    gc.addColorStop(0, '#FAEBB0');
-    gc.addColorStop(0.7, '#F3D688');
-    gc.addColorStop(1, '#E2B566');
-    ctx.fillStyle = gc;
-    ctx.fillRect(-Rin, -Rin, Rin * 2, Rin * 2);
-    ctx.scale(Rin, Rin);
-
-    for (const m of manchas) {
-      const [ox, oy] = deslocamento(m.x, m.y, agora);
-      const x = m.x + ox, y = m.y + oy;
-      const gm = ctx.createRadialGradient(x, y, 0, x, y, m.r);
-      gm.addColorStop(0, `rgba(196,134,62,${m.a})`);
-      gm.addColorStop(1, 'rgba(196,134,62,0)');
-      ctx.fillStyle = gm;
-      ctx.fillRect(x - m.r, y - m.r, m.r * 2, m.r * 2);
-    }
-
-    if (transicao) {
-      const p = Math.min(1, (agora - transicao.t0) / transicao.dur);
-      const e = 1 - (1 - p) ** 3;
-      desenharItens(transicao.de, agora, Math.max(0, 1 - p * 1.7), 1 - 0.08 * p);
-      desenharItens(itensAtuais, agora, e, 1 + 0.22 * (1 - e));
-    } else {
-      desenharItens(itensAtuais, agora, 1, 1);
-    }
-
-    const [hx, hy] = deslocamento(-0.2, -0.25, agora);
-    const brx = -0.3 + hx * 1.3, bry = -0.35 + hy * 1.3;
-    const gh = ctx.createRadialGradient(brx, bry, 0, brx, bry, 0.6);
-    gh.addColorStop(0, 'rgba(255,252,236,.26)');
-    gh.addColorStop(1, 'rgba(255,252,236,0)');
-    ctx.fillStyle = gh;
-    ctx.fillRect(-1, -1, 2, 2);
-    ctx.restore();
-
-    caminho(); ctx.arc(0, 0, Rin, 0, TAU);
-    ctx.lineWidth = S * 0.008; ctx.strokeStyle = 'rgba(140,88,40,.28)'; ctx.stroke();
-    ctx.restore();
-  }
-
-  let raf = 0;
-  function animar() { if (!raf) raf = requestAnimationFrame(passo); }
-  function passo(agora) {
-    raf = 0;
-    for (let i = impulsos.length - 1; i >= 0; i--) {
-      if ((agora - impulsos[i].t0) / 1000 > AMORT * 7) impulsos.splice(i, 1);
-    }
-    if (transicao && agora - transicao.t0 > transicao.dur) transicao = null;
-    desenhar(agora);
-    if (impulsos.length || transicao) raf = requestAnimationFrame(passo);
-  }
-  function balancar(amp, dx, dy) {
-    if (reduz) return;
-    const n = Math.hypot(dx, dy) || 1;
-    impulsos.push({ t0: performance.now(), amp, dx: dx / n, dy: dy / n });
-    if (impulsos.length > 4) impulsos.shift();
-    animar();
-  }
-
-  function ajustar() {
-    const w = Math.round(cv.getBoundingClientRect().width * Math.min(window.devicePixelRatio || 1, 2.5));
-    if (!w || w === S) return;
-    cv.width = w; cv.height = w; S = w;
-    desenhar(performance.now());
-  }
-  new ResizeObserver(ajustar).observe(cv);
-
-  const redesenhar = () => desenhar(performance.now());
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', redesenhar);
-  new MutationObserver(redesenhar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-  /* ---------- Interação com a fôrma ---------- */
-  const formaBtn = document.getElementById('forma-btn');
-  formaBtn.addEventListener('click', (e) => {
-    if (e.detail === 0) { balancar(0.06, 1, 0.2); return; }
-    const rect = formaBtn.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    balancar(0.06, dx || 1, dy);
-  });
-  let ultimo = null, ultimoToque = 0;
-  formaBtn.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    const agora = performance.now();
-    if (ultimo) {
-      const dt = Math.max(16, agora - ultimo.t);
-      const vx = (e.clientX - ultimo.x) / dt, vy = (e.clientY - ultimo.y) / dt;
-      const vel = Math.hypot(vx, vy);
-      if (vel > 0.9 && agora - ultimoToque > 380) {
-        ultimoToque = agora;
-        balancar(Math.min(0.03, vel * 0.012), vx, vy);
-      }
-    }
-    ultimo = { x: e.clientX, y: e.clientY, t: agora };
-  });
-  formaBtn.addEventListener('pointerleave', () => { ultimo = null; });
-
-  /* ---------- Cardápio ---------- */
-  const cache = new Map();
-  const recheioDe = (i) => { if (!cache.has(i)) cache.set(i, gerarRecheio(SABORES[i])); return cache.get(i); };
-  let atual = 0;
-  let itensAtuais = recheioDe(0);
-
-  const lista = document.getElementById('sabores');
-  lista.innerHTML = SABORES.map((s, i) => `
-    <li>
-      <button type="button" class="sabor" data-i="${i}" aria-pressed="${i === 0}">
-        <span class="marca-forma" aria-hidden="true"></span>
-        <span class="sabor-linha">
-          <span class="sabor-nome">${s.nome}</span>
-          <span class="guia" aria-hidden="true"></span>
-          <span class="sabor-preco">${reais(s.fatia)} <span class="unidade">a fatia</span></span>
-        </span>
-        <span class="sabor-desc">
-          <span>${s.desc}</span>
-          <span class="sabor-inteira">Inteira ${reais(s.inteira)}</span>
-        </span>
-      </button>
-    </li>`).join('');
-  const botoes = [...lista.querySelectorAll('.sabor')];
-  botoes.forEach((b) => b.addEventListener('click', () => selecionar(+b.dataset.i)));
-
-  const legenda = document.getElementById('legenda-nome');
-  const sel = document.getElementById('pedido-sabor');
-  sel.innerHTML = SABORES.map((s, i) => `<option value="${i}">${s.nome}</option>`).join('');
-  sel.addEventListener('change', () => selecionar(+sel.value));
-
-  function selecionar(i) {
-    if (i === atual) { balancar(0.045, 1, 0.15); return; }
-    const de = itensAtuais;
-    atual = i;
-    itensAtuais = recheioDe(i);
-    if (reduz) {
-      desenhar(performance.now());
-    } else {
-      transicao = { de, t0: performance.now(), dur: 750 };
-      balancar(0.055, 1, 0.15);
-    }
-    const s = SABORES[i];
-    botoes.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    legenda.textContent = s.nome;
-    formaBtn.setAttribute('aria-label', `Balançar a quiche de ${s.nome.toLowerCase()}`);
-    sel.value = String(i);
-    atualizarPedido();
-  }
-
-  /* ---------- Encomenda ---------- */
-  let qtd = 1;
-  const qtdEl = document.getElementById('qtd');
-  const menos = document.getElementById('qtd-menos');
-  const mais = document.getElementById('qtd-mais');
-  const dataIn = document.getElementById('pedido-data');
-  const erroEl = document.getElementById('pedido-erro');
-  const totalEl = document.getElementById('pedido-total');
-  const msgEl = document.getElementById('pedido-mensagem');
-  const copiar = document.getElementById('copiar');
-  const status = document.getElementById('copiar-status');
-  const fmtDia = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' });
-  const fmtData = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
-
-  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const amanha = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); return d; })();
-  const primeiroDia = (() => { const d = new Date(amanha); if (d.getDay() === 1) d.setDate(d.getDate() + 1); return d; })();
-  dataIn.min = ymd(amanha);
-  dataIn.value = ymd(primeiroDia);
-
-  function lerData() {
-    if (!dataIn.value) return null;
-    const [y, m, d] = dataIn.value.split('-').map(Number);
-    return new Date(y, m - 1, d);
-  }
-
-  function atualizarPedido() {
-    const s = SABORES[atual];
-    const total = qtd * s.inteira;
-    qtdEl.textContent = qtd;
-    menos.disabled = qtd <= 1;
-    mais.disabled = qtd >= 6;
-    totalEl.textContent = reais(total);
-    status.textContent = '';
-
-    const d = lerData();
-    let erro = '';
-    if (!d) erro = 'Escolha o dia da retirada.';
-    else if (d < amanha) erro = `Precisamos de um dia de antecedência. Escolha uma data a partir de ${fmtData.format(primeiroDia)}.`;
-    else if (d.getDay() === 1) erro = 'A loja fecha às segundas. Escolha outro dia para a retirada.';
-
-    erroEl.hidden = !erro;
-    erroEl.textContent = erro;
-    msgEl.hidden = !!erro;
-    copiar.disabled = !!erro;
-    if (erro) return;
-
-    const prep = (d.getDay() === 0 || d.getDay() === 6) ? 'no' : 'na';
-    const unidade = qtd > 1 ? 'quiches inteiras' : 'quiche inteira';
-    msgEl.textContent = `Olá! Quero encomendar ${qtd} ${unidade}, sabor ${s.nome.toLowerCase()}, para retirar ${prep} ${fmtDia.format(d)}, ${fmtData.format(d)}. Total: ${reais(total)}.`;
-  }
-
-  menos.addEventListener('click', () => { if (qtd > 1) { qtd--; atualizarPedido(); } });
-  mais.addEventListener('click', () => { if (qtd < 6) { qtd++; atualizarPedido(); } });
-  dataIn.addEventListener('change', atualizarPedido);
-  dataIn.addEventListener('input', atualizarPedido);
-
-  document.getElementById('pedido').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (copiar.disabled) return;
-    const texto = msgEl.textContent;
-    const ok = () => { status.textContent = 'Mensagem copiada. Cole no WhatsApp da loja ou mostre no balcão.'; };
-    const falha = () => {
-      const faixa = document.createRange();
-      faixa.selectNodeContents(msgEl);
-      const s = getSelection();
-      s.removeAllRanges();
-      s.addRange(faixa);
-      status.textContent = 'A cópia automática não funcionou aqui. O texto ficou selecionado para você copiar.';
-    };
-    try { navigator.clipboard.writeText(texto).then(ok, falha); } catch (_) { falha(); }
-  });
-
-  atualizarPedido();
-
-  // Um único momento na abertura: a quiche é pousada e o centro treme.
-  setTimeout(() => balancar(0.055, 1, 0.1), 500);
-})();
-</script>
+<script src="js/quiche.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
