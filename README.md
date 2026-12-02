@@ -10,3 +10,7 @@ Landing page experimental de uma quicharia fictícia, em estilo minimalista, com
 É um único arquivo, `index.html`, sem dependências além das fontes do Google Fonts (Archivo e Literata). Para ver, abra o arquivo no navegador.
 
 Nome, endereço e preços são fictícios.
+
+## Também neste repositório
+
+- [`forja-de-skins/`](forja-de-skins/): app para criar skins de Minecraft com IA (Claude), com boneco 3D, editor de pixels e download do PNG. Veja o README da pasta para rodar.

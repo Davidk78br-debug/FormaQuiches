@@ -1,0 +1,17 @@
+{
+  "name": "forja-de-skins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crie skins de Minecraft descrevendo o personagem: a IA (Claude) desenha a textura 64×64, com preview 3D e editor de pixels.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}
